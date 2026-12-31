@@ -1,0 +1,6 @@
+APP_NAME=Coffee Shop      # error: a space without quotes
+APP_NAME="Coffee Shop"
+
+FEATURE=true              # becomes a boolean
+FEATURE="false"           # also becomes a boolean false
+EMPTY=null

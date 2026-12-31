@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laravel Config and .env: Settings Without Leaks | Demo</title>
+  <link rel="icon" href="data:,">
+  <link rel="canonical" href="https://blog.zimin.dev/laravel-config-env-files-explained/">
+  <style>
+    /* demo page: background, font and form controls */
+    :root { color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font: 1rem/1.5 system-ui, sans-serif; color: #e6edf3; background: #0d1117; }
+    a { color: #79c0ff; }
+    code { padding: 2px 6px; background: #21262d; border-radius: 5px; }
+    button { padding: 11px 20px; font: inherit; color: #fff; background: #1f6feb; border: 0; border-radius: 10px; cursor: pointer; }
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea { padding: 10px 12px; font: inherit; border: 2px solid #484f58; border-radius: 10px; }
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<label for="code">Change the code and press Run (or Ctrl+Enter)</label>
+<textarea id="code" rows="16" spellcheck="false" autocapitalize="off">&lt;?php
+config(['shop' =&gt; [
+    'currency' =&gt; 'UAH',
+    'delivery' =&gt; ['price' =&gt; 60, 'free_from' =&gt; 1000],
+]]);
+
+function delivery(int $sum): int
+{
+    return $sum &gt;= config('shop.delivery.free_from') ? 0 : config('shop.delivery.price');
+}
+
+echo 'Delivery for 300:  ', delivery(300), ' ', config('shop.currency'), "\n";
+echo 'Delivery for 1500: ', delivery(1500), "\n";
+echo 'Unknown key:       ', config('shop.phone', 'not set'), "\n\n";
+
+echo 'Name:        ', config('app.name'), "\n";
+echo 'Environment: ', app()-&gt;environment(), "\n";
+echo 'Debug:       ', config('app.debug') ? 'on' : 'off', "\n";
+echo 'Database:    ', config('database.default'), "\n";</textarea>
+<button type="button" id="run">▶ Run</button>
+<span id="status" role="status">A saved result. Run downloads PHP and Laravel (8 MB)</span>
+<pre id="output" tabindex="0">
+Delivery for 300:  60 UAH
+Delivery for 1500: 0
+Unknown key:       not set
+
+Name:        Coffee Shop
+Environment: local
+Debug:       on
+Database:    sqlite
+</pre>
+  <script src="script.js"></script>
+</body>
+</html>
